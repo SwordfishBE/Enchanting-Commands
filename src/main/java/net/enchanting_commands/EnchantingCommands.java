@@ -51,7 +51,7 @@ public final class EnchantingCommands implements ModInitializer {
         configuration = new CommandConfiguration(path, ModConfig.load(path));
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(configuration::releaseServer);
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) ->
-                configuration.register(dispatcher, context));
+                configuration.register(dispatcher));
         String version = FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow()
                 .getMetadata().getVersion().getFriendlyString();
         LOGGER.info("[Enchanting Commands] Mod initialized. Version: {}", version);

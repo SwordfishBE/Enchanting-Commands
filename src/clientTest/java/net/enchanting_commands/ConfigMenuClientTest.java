@@ -68,24 +68,24 @@ public class ConfigMenuClientTest implements FabricClientGameTest {
         context.setScreen(TitleScreen::new);
         try (var world = context.worldBuilder().create()) {
             world.getServer().runOnServer(server -> {
-                if (server.getCommands().getDispatcher().getRoot().getChild("menu_test") == null)
+                if (((CommandTreeAccess) server.getCommands()).enchantingCommands$dispatcher().getRoot().getChild("menu_test") == null)
                     throw new AssertionError("Title-screen setting must apply to next integrated world");
             });
             save(context, "menu_live");
             world.getServer().runOnServer(server -> {
-                var root = server.getCommands().getDispatcher().getRoot();
+                var root = ((CommandTreeAccess) server.getCommands()).enchantingCommands$dispatcher().getRoot();
                 if (root.getChild("menu_live") == null || root.getChild("menu_test") != null)
                     throw new AssertionError("In-world GUI save must rename command immediately");
             });
             save(context, "help");
             world.getServer().runOnServer(server -> {
-                var root = server.getCommands().getDispatcher().getRoot();
+                var root = ((CommandTreeAccess) server.getCommands()).enchantingCommands$dispatcher().getRoot();
                 if (root.getChild("menu_live") == null || root.getChild("help") == null)
                     throw new AssertionError("Occupied name must preserve active command and vanilla help");
             });
             save(context, "ec");
             world.getServer().runOnServer(server -> {
-                var root = server.getCommands().getDispatcher().getRoot();
+                var root = ((CommandTreeAccess) server.getCommands()).enchantingCommands$dispatcher().getRoot();
                 if (root.getChild("ec") == null || root.getChild("menu_live") != null)
                     throw new AssertionError("GUI must recover after a rejected rename");
             });

@@ -21,7 +21,7 @@
   "suggests": { "modmenu": "*", "cloth-config": "*" },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": ">=26.4-alpha.6 <=26.4",
+    "minecraft": ">=26.4-alpha.8 <=26.4",
     "java": ">=25",
     "fabric-api": "*"
   },
